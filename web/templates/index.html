@@ -24,6 +24,10 @@
         Detects: Apple · Banana · Strawberry
     </p>
 
+    {% if error %}
+    <p role="alert" class="mb-8 rounded-xl bg-red-50 border border-red-200 text-red-700 p-4">{{ error }}</p>
+    {% endif %}
+
     {% if not fruit %}
     <form action="/predict" method="post" enctype="multipart/form-data"
           class="space-y-10">
@@ -40,7 +44,7 @@
             </svg>
 
             <p class="font-medium text-gray-700 text-lg">Click to upload or drag & drop</p>
-            <p class="text-sm text-gray-500">PNG, JPG, JPEG accepted</p>
+            <p class="text-sm text-gray-500">PNG, JPG or WEBP, up to 10 MB</p>
 
             <input id="fileInput" type="file" name="image" class="hidden" accept="image/*" required />
         </label>

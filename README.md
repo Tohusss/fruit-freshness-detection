@@ -1,84 +1,66 @@
-# Fruit Freshness Detection System
+# Fruit Freshness Detection
 
-An image-based machine learning application for automated fruit freshness detection and classification.
+A web app that looks at a photo of a fruit and predicts two things: which fruit it is, and whether it is fresh or rotten. It uses a multi-task ResNet18 model built with PyTorch and served with Flask.
+
+![Prediction result](screenshots/prediction-result.png)
 
 ## Features
 
-- Detects fruit freshness from images
-- Classifies fruit condition using deep learning
-- Uses a ResNet18-based model
-- Provides a simple web interface
-- Displays prediction results clearly
+- Recognises apples, bananas and strawberries
+- Classifies each fruit as fresh or rotten
+- Shows a confidence score for both predictions
+- Includes the trained weights, so you can run it without training
 
-## Technologies Used
+## How it works
 
-- Python
-- PyTorch
-- ResNet18
-- Flask
-- HTML
-- CSS
-- Computer Vision
-- Machine Learning
+One ResNet18 backbone extracts the image features. Two separate output layers share those features: one predicts the fruit, the other predicts freshness.
 
-## Project Structure
+```mermaid
+flowchart LR
+  A[Photo, 224 x 224] --> B[ResNet18 backbone]
+  B --> C[Fruit: apple, banana, strawberry]
+  B --> D[Freshness: fresh, rotten]
+```
 
-- `src/` – source code for dataset handling, model logic, and prediction
-- `web/` – web interface files
-- `app.py` – main application entry point
-- `models/` – trained model weights
-- `data/` – sample dataset images
-- `screenshots/` – application and prediction screenshots
-- `requirements.txt` – required Python dependencies
+## Tech stack
 
-## How to Run
+Python, PyTorch, torchvision, Flask, HTML
 
-### 1. Clone the Repository
+## Getting started
 
 ```bash
 git clone https://github.com/Tohusss/fruit-freshness-detection.git
-```
-
-### 2. Open the Project Folder
-
-```bash
 cd fruit-freshness-detection
-```
-
-### 3. Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-### 4. Run the Application
-
-```bash
 python app.py
 ```
 
-## Screenshots
+Open http://127.0.0.1:5000 and upload a photo.
 
-### Application Interface
+![Upload screen](screenshots/app-interface.png)
 
-![Application Interface](screenshots/app-interface.png)
+## Project structure
 
-### Prediction Result
+| Path | Purpose |
+| --- | --- |
+| `app.py` | Flask app |
+| `src/model.py` | Multi-task ResNet18 model |
+| `src/train.py` | Training script |
+| `src/predict.py` | Prediction on a single image |
+| `models/` | Trained weights |
+| `data/` | Sample images |
+| `web/` | Page template and static files |
 
-![Prediction Result](screenshots/prediction-result.png)
+## Limitations
 
-## Model
+The model only knows three fruits, so a photo of anything else still gets one of those labels. The full training dataset is not included in this repository.
 
-The project uses a ResNet18-based deep learning model for image classification and fruit freshness prediction.
+## Next steps
 
-## Future Improvements
-
-- Improve prediction accuracy
-- Add support for more fruit categories
-- Improve the web interface
-- Add real-time image prediction support
-- Deploy the application online
+- Support more fruits
+- Add real-time camera prediction
+- Deploy the app online
 
 ## Author
 
-**Tauhidul Islam**
+**Tauhidul Islam** · [@Tohusss](https://github.com/Tohusss)

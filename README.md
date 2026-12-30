@@ -39,6 +39,12 @@ Open http://127.0.0.1:5000 and upload a photo.
 
 ![Upload screen](screenshots/app-interface.png)
 
+## Tests
+
+```bash
+python -m unittest
+```
+
 ## Project structure
 
 | Path | Purpose |

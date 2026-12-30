@@ -13,13 +13,16 @@ def load_model(model_path=MODEL_PATH):
     model.eval()
     return model
 
-def predict_result(image_path):
+def predict_result(image_source):
+    """Predict from a PIL image or an image path."""
     transform = transforms.Compose([
         transforms.Resize((224, 224)),
         transforms.ToTensor()
     ])
 
-    image = Image.open(image_path).convert("RGB")
+    if not isinstance(image_source, Image.Image):
+        image_source = Image.open(image_source)
+    image = image_source.convert("RGB")
     image = transform(image).unsqueeze(0)
 
     model = load_model()
